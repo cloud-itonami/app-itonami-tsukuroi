@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tsukuroi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tsukuroisilengovernance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tsukuroi")
+  (:iri-base "https://itonami.cloud/ns/tsukuroi-silen-governance#")
+
+  (class :tsukuroi-silen-governance/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:tsukuroi-silen-governance/DomainGovernedArtifact])
+    (:primary-key :tsukuroi-silen-governance/entityId)
+    (:required [:tsukuroi-silen-governance/entityId :tsukuroi-silen-governance/contentHash :tsukuroi-silen-governance/stateMachineState :tsukuroi-silen-governance/isPublished])
+    (:invariant "A SocialPost may only transition between states defined in the state machine; no out-of-order or skipped states are permitted.")
+    (:meaning "Governs the lifecycle transitions of SocialPost entities through a finite state machine defined in src/tsukuroi/cells/social_post/state_mach"))
+
+  (class :tsukuroi-silen-governance/ClosureAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:tsukuroi-silen-governance/DomainGovernedArtifact])
+    (:primary-key :tsukuroi-silen-governance/entityId)
+    (:required [:tsukuroi-silen-governance/entityId :tsukuroi-silen-governance/attestationDigest :tsukuroi-silen-governance/signedBy :tsukuroi-silen-governance/issuedAt :tsukuroi-silen-governance/isVerified])
+    (:invariant "No ClosureAttestation may exist for a PatchProposal that has not received a passing validation result.")
+    (:meaning "Enforces that every PatchProposal must pass validation before a ClosureAttestation can be issued, as defined in test/tsukuroi/methods/test_c"))
+
+  (class :tsukuroi-silen-governance/PatchProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:tsukuroi-silen-governance/DomainGovernedArtifact])
+    (:primary-key :tsukuroi-silen-governance/entityId)
+    (:required [:tsukuroi-silen-governance/entityId :tsukuroi-silen-governance/targetFilePath :tsukuroi-silen-governance/changeSummary :tsukuroi-silen-governance/proposedAt :tsukuroi-silen-governance/riskScore])
+    (:invariant "A RemediationMandate with severityLevel <= 2 must be escalated if not resolved within 24 hours of its deadline.")
+    (:meaning "Defines the escalation path when a RemediationMandate deadline is exceeded, ensuring timely resolution of governance issues."))
+
+  (class :tsukuroi-silen-governance/RemediationMandate
+    (:extends [:kotoba/Resource])
+    (:implements [:tsukuroi-silen-governance/DomainGovernedArtifact])
+    (:primary-key :tsukuroi-silen-governance/entityId)
+    (:required [:tsukuroi-silen-governance/entityId :tsukuroi-silen-governance/mandateScope :tsukuroi-silen-governance/deadline :tsukuroi-silen-governance/severityLevel :tsukuroi-silen-governance/isActive])
+    (:invariant "A RepositoryContract with isEnforced=true must have lastValidatedAt within the current CI/CD pipeline execution window.")
+    (:meaning "Ensures that all invariants declared in repository-contracts.edn are validated against the current repository state before any patch is acce"))
+
+  (class :tsukuroi-silen-governance/SilenTsukuroiReview
+    (:extends [:kotoba/Resource])
+    (:implements [:tsukuroi-silen-governance/DomainGovernedArtifact])
+    (:primary-key :tsukuroi-silen-governance/entityId)
+    (:required [:tsukuroi-silen-governance/entityId :tsukuroi-silen-governance/reviewVerdict :tsukuroi-silen-governance/reviewerDid :tsukuroi-silen-governance/reviewedAt :tsukuroi-silen-governance/complianceScore])
+    (:invariant "A SilenTsukuroiReview with reviewVerdict of 'approve' or 'conditional-approve' must have at least two distinct reviewerDid values across its")
+    (:meaning "Enforces that a SilenTsukuroiReview requires a minimum number of independent reviewer attestations before a verdict can be recorded."))
+
+  (class :tsukuroi-silen-governance/RepositoryContract
+    (:extends [:kotoba/Resource])
+    (:implements [:tsukuroi-silen-governance/DomainGovernedArtifact])
+    (:primary-key :tsukuroi-silen-governance/entityId)
+    (:required [:tsukuroi-silen-governance/entityId :tsukuroi-silen-governance/contractVersion :tsukuroi-silen-governance/enforcedInvariants :tsukuroi-silen-governance/lastValidatedAt :tsukuroi-silen-governance/isEnforced])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A contract definition governing the invariants and obligations of the repository, including dependency and identity constraints."))
+
+  (relation :tsukuroi-silen-governance/socialPostHasAttestation
+    (:from :tsukuroi-silen-governance/SocialPost)
+    (:to :tsukuroi-silen-governance/ClosureAttestation)
+    (:foreign-key :tsukuroi-silen-governance/entityId))
+
+  (relation :tsukuroi-silen-governance/patchProposalTriggersMandate
+    (:from :tsukuroi-silen-governance/PatchProposal)
+    (:to :tsukuroi-silen-governance/RemediationMandate)
+    (:foreign-key :tsukuroi-silen-governance/entityId))
+
+  (relation :tsukuroi-silen-governance/silenReviewEvaluatesPatch
+    (:from :tsukuroi-silen-governance/SilenTsukuroiReview)
+    (:to :tsukuroi-silen-governance/PatchProposal)
+    (:foreign-key :tsukuroi-silen-governance/entityId))
+
+  (relation :tsukuroi-silen-governance/silenReviewVerifiesAttestation
+    (:from :tsukuroi-silen-governance/SilenTsukuroiReview)
+    (:to :tsukuroi-silen-governance/ClosureAttestation)
+    (:foreign-key :tsukuroi-silen-governance/entityId))
+
+  (relation :tsukuroi-silen-governance/repositoryContractGovernsPatch
+    (:from :tsukuroi-silen-governance/RepositoryContract)
+    (:to :tsukuroi-silen-governance/PatchProposal)
+    (:foreign-key :tsukuroi-silen-governance/entityId))
+
+  (action :tsukuroi-silen-governance/transition-social-post-state
+    (:target :tsukuroi-silen-governance/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance or revert the state machine state of a social post, enforcing valid transition rules defined in the state machine."))
+
+  (action :tsukuroi-silen-governance/issue-closure-attestation
+    (:target :tsukuroi-silen-governance/ClosureAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a new closure attestation for a social post or patch, computing the attestation digest and recording the signing authority."))
+
+  (action :tsukuroi-silen-governance/submit-patch-proposal
+    (:target :tsukuroi-silen-governance/PatchProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new patch proposal targeting a repository file, computing the initial risk score and routing to validation."))
+
+  (action :tsukuroi-silen-governance/activate-remediation-mandate
+    (:target :tsukuroi-silen-governance/RemediationMandate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate a remediation mandate in response to a failed validation or review, setting the deadline and severity level."))
+
+  (action :tsukuroi-silen-governance/complete-silen-review
+    (:target :tsukuroi-silen-governance/SilenTsukuroiReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize a Silen review by recording the verdict, compliance score, and reviewer identity."))
+
+  (action :tsukuroi-silen-governance/validate-repository-contract
+    (:target :tsukuroi-silen-governance/RepositoryContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run contract validation against the current repository state, updating the lastValidatedAt timestamp and enforcement flag."))
+
+)
