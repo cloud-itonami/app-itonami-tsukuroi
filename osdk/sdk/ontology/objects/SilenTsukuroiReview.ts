@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PatchProposal } from './PatchProposal.js';
-import type { ClosureAttestation } from './ClosureAttestation.js';
+import type { RepositoryContract } from './RepositoryContract.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,39 @@ import type {
 
 export namespace SilenTsukuroiReview {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reviewedAt'
-    | 'reviewerDid'
-    | 'reviewVerdict'
+    | 'isBlocking'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewerId'
+    | 'reviewStatus'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluatedPatches: PatchProposal.ObjectSet;
-    readonly verifiedAttestations: ClosureAttestation.ObjectSet;
+    readonly validatedContracts: RepositoryContract.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +83,39 @@ export namespace SilenTsukuroiReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedAt'
+     *   display name: 'IsBlocking'
      */
-    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    readonly isBlocking: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewerDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewVerdict'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewVerdict: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerId'
+     */
+    readonly reviewerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +158,7 @@ export interface SilenTsukuroiReview extends $ObjectTypeDefinition {
     strictProps: SilenTsukuroiReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SilenTsukuroiReview';
-    description: 'A review record within the Silen governance framework, evaluating patches, attestations, and mandates for compliance.';
+    description: 'A review record for the silen (silent) review process in the Tsukuroi repository.';
     displayName: 'Silen Tsukuroi Review';
     icon: {
       type: 'blueprint';
@@ -141,14 +167,13 @@ export interface SilenTsukuroiReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatedPatches: $ObjectMetadata.Link<PatchProposal, true>;
-      verifiedAttestations: $ObjectMetadata.Link<ClosureAttestation, true>;
+      validatedContracts: $ObjectMetadata.Link<RepositoryContract, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +182,15 @@ export interface SilenTsukuroiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +224,39 @@ export interface SilenTsukuroiReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedAt'
+       *   display name: 'IsBlocking'
        */
-      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerDid'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewVerdict'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerId'
+       */
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

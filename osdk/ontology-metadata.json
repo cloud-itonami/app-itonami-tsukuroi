@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-remediation-mandate": {
       "apiName": "activate-remediation-mandate",
-      "description": "Activate a remediation mandate in response to a failed validation or review, setting the deadline and severity level.",
+      "description": "Transitions a remediation mandate from draft to active state, enabling enforcement of required changes.",
       "displayName": "Activate Remediation Mandate",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deadline": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "Deadline",
           "required": true,
           "typeClasses": []
         },
@@ -118,6 +118,15 @@
           "required": false,
           "typeClasses": []
         },
+        "issuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "mandateScope": {
           "dataType": {
             "type": "string"
@@ -125,6 +134,24 @@
           "description": "",
           "displayName": "MandateScope",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "severityLevel": {
@@ -160,7 +187,7 @@
     },
     "complete-silen-review": {
       "apiName": "complete-silen-review",
-      "description": "Finalize a Silen review by recording the verdict, compliance score, and reviewer identity.",
+      "description": "Marks a silen review as completed and records the final review outcome.",
       "displayName": "Complete Silen Review",
       "operations": [
         {
@@ -169,12 +196,21 @@
         }
       ],
       "parameters": {
-        "complianceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComplianceScore",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
           "required": false,
           "typeClasses": []
         },
@@ -267,30 +303,57 @@
             }
           }
         },
-        "reviewVerdict": {
+        "isBlocking": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBlocking",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewVerdict",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
           "required": true,
           "typeClasses": []
         },
-        "reviewedAt": {
+        "reviewerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerId",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewerDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReviewerDid",
+          "displayName": "StartedAt",
           "required": true,
           "typeClasses": []
         },
@@ -318,7 +381,7 @@
     },
     "issue-closure-attestation": {
       "apiName": "issue-closure-attestation",
-      "description": "Issue a new closure attestation for a social post or patch, computing the attestation digest and recording the signing authority.",
+      "description": "Issues a signed closure attestation confirming that all remediation requirements have been satisfied.",
       "displayName": "Issue Closure Attestation",
       "operations": [
         {
@@ -334,6 +397,24 @@
           "description": "",
           "displayName": "AttestationDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -431,24 +512,33 @@
           },
           "description": "",
           "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "issuedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IssuedAt",
           "required": true,
           "typeClasses": []
         },
-        "signedBy": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignedBy",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SignedAt",
           "required": true,
           "typeClasses": []
         },
@@ -476,7 +566,7 @@
     },
     "submit-patch-proposal": {
       "apiName": "submit-patch-proposal",
-      "description": "Submit a new patch proposal targeting a repository file, computing the initial risk score and routing to validation.",
+      "description": "Creates a new patch proposal record and initiates validation against the repository contract.",
       "displayName": "Submit Patch Proposal",
       "operations": [
         {
@@ -485,13 +575,13 @@
         }
       ],
       "parameters": {
-        "changeSummary": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChangeSummary",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -583,30 +673,48 @@
             }
           }
         },
-        "proposedAt": {
+        "isApproved": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ProposedAt",
+          "displayName": "IsApproved",
           "required": true,
           "typeClasses": []
         },
-        "riskScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RiskScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetFilePath": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetFilePath",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposalTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposalTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
           "required": true,
           "typeClasses": []
         },
@@ -634,7 +742,7 @@
     },
     "transition-social-post-state": {
       "apiName": "transition-social-post-state",
-      "description": "Advance or revert the state machine state of a social post, enforcing valid transition rules defined in the state machine.",
+      "description": "Advances a social post to the next state in the Tsukuroi state machine.",
       "displayName": "Transition Social Post State",
       "operations": [
         {
@@ -643,13 +751,13 @@
         }
       ],
       "parameters": {
-        "contentHash": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentHash",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -658,6 +766,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currentState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrentState",
           "required": true,
           "typeClasses": []
         },
@@ -747,15 +864,42 @@
           },
           "description": "",
           "displayName": "IsPublished",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "stateMachineState": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StateMachineState",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postContent": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostContent",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "transitionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TransitionCount",
           "required": true,
           "typeClasses": []
         },
@@ -783,7 +927,7 @@
     },
     "validate-repository-contract": {
       "apiName": "validate-repository-contract",
-      "description": "Run contract validation against the current repository state, updating the lastValidatedAt timestamp and enforcement flag.",
+      "description": "Runs charter gate and manifest invariant checks against the repository contract.",
       "displayName": "Validate Repository Contract",
       "operations": [
         {
@@ -792,6 +936,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "charterGateCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CharterGateCount",
+          "required": true,
+          "typeClasses": []
+        },
         "contractVersion": {
           "dataType": {
             "type": "string"
@@ -816,15 +978,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "enforcedInvariants": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EnforcedInvariants",
           "required": true,
           "typeClasses": []
         },
@@ -899,12 +1052,12 @@
             }
           }
         },
-        "isEnforced": {
+        "isValid": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEnforced",
+          "displayName": "IsValid",
           "required": false,
           "typeClasses": []
         },
@@ -914,7 +1067,34 @@
           },
           "description": "",
           "displayName": "LastValidatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "manifestInvariants": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ManifestInvariants",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -942,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tsukuroi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ClosureAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1061,21 +1233,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "socialPost",
+          "apiName": "attestedPatch",
           "cardinality": "ONE",
-          "displayName": "socialPost",
+          "displayName": "attestedPatch",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPost.social-post-has-attestation.ClosureAttestation",
-          "objectTypeApiName": "SocialPost",
+          "linkTypeRid": "ri.PatchProposal.patch-closed-by-attestation.ClosureAttestation",
+          "objectTypeApiName": "PatchProposal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "silenReview",
+          "apiName": "referencingPost",
           "cardinality": "ONE",
-          "displayName": "silenReview",
+          "displayName": "referencingPost",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SilenTsukuroiReview.silen-review-verifies-attestation.ClosureAttestation",
-          "objectTypeApiName": "SilenTsukuroiReview",
+          "linkTypeRid": "ri.SocialPost.post-references-attestation.ClosureAttestation",
+          "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
       ],
@@ -1083,7 +1255,7 @@
         "aliases": [],
         "apiName": "ClosureAttestation",
         "datasources": [],
-        "description": "A formal attestation record confirming that all closure conditions for a given artifact or patch have been satisfied.",
+        "description": "An attestation confirming that a remediation or patch has been fully closed.",
         "displayName": "Closure Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1099,6 +1271,30 @@
             },
             "displayName": "AttestationDigest",
             "rid": "ri.ClosureAttestation.attestationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ClosureAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageRatio",
+            "rid": "ri.ClosureAttestation.coverageRatio",
             "status": {
               "type": "active"
             },
@@ -1177,24 +1373,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "IssuedAt",
-            "rid": "ri.ClosureAttestation.issuedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ClosureAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signedBy": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignedBy",
-            "rid": "ri.ClosureAttestation.signedBy",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ClosureAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SignedAt",
+            "rid": "ri.ClosureAttestation.signedAt",
             "status": {
               "type": "active"
             },
@@ -1235,7 +1443,7 @@
     "PatchProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1244,29 +1452,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "mandates",
-          "cardinality": "MANY",
-          "displayName": "mandates",
-          "linkTypeRid": "ri.PatchProposal.patch-proposal-triggers-mandate.RemediationMandate",
+          "apiName": "governingMandate",
+          "cardinality": "ONE",
+          "displayName": "governingMandate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RemediationMandate.mandate-covers-patch.PatchProposal",
           "objectTypeApiName": "RemediationMandate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "silenReview",
-          "cardinality": "ONE",
-          "displayName": "silenReview",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SilenTsukuroiReview.silen-review-evaluates-patch.PatchProposal",
-          "objectTypeApiName": "SilenTsukuroiReview",
+          "apiName": "closingAttestations",
+          "cardinality": "MANY",
+          "displayName": "closingAttestations",
+          "linkTypeRid": "ri.PatchProposal.patch-closed-by-attestation.ClosureAttestation",
+          "objectTypeApiName": "ClosureAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "repositoryContract",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "repositoryContract",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RepositoryContract.repository-contract-governs-patch.PatchProposal",
-          "objectTypeApiName": "RepositoryContract",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tsukuroi-governance-to-repository-anchor.PatchProposal",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tsukuroi-governance-to-canonical-parent.PatchProposal",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1274,7 +1491,7 @@
         "aliases": [],
         "apiName": "PatchProposal",
         "datasources": [],
-        "description": "A proposed patch to the repository artifacts, subject to validation and remediation workflows.",
+        "description": "A proposed code patch submitted for validation against repository contracts.",
         "displayName": "Patch Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -1284,12 +1501,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "changeSummary": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChangeSummary",
-            "rid": "ri.PatchProposal.changeSummary",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PatchProposal.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1356,36 +1573,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposedAt": {
+          "isApproved": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "ProposedAt",
-            "rid": "ri.PatchProposal.proposedAt",
+            "displayName": "IsApproved",
+            "rid": "ri.PatchProposal.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "RiskScore",
-            "rid": "ri.PatchProposal.riskScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetFilePath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetFilePath",
-            "rid": "ri.PatchProposal.targetFilePath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PatchProposal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProposalTitle",
+            "rid": "ri.PatchProposal.proposalTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PatchProposal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.PatchProposal.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1426,7 +1667,7 @@
     "RemediationMandate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1435,12 +1676,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "patchProposal",
-          "cardinality": "ONE",
-          "displayName": "patchProposal",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PatchProposal.patch-proposal-triggers-mandate.RemediationMandate",
+          "apiName": "coveredPatches",
+          "cardinality": "MANY",
+          "displayName": "coveredPatches",
+          "linkTypeRid": "ri.RemediationMandate.mandate-covers-patch.PatchProposal",
           "objectTypeApiName": "PatchProposal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingContract",
+          "cardinality": "ONE",
+          "displayName": "governingContract",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RepositoryContract.contract-governs-mandate.RemediationMandate",
+          "objectTypeApiName": "RepositoryContract",
           "status": "ACTIVE"
         }
       ],
@@ -1448,7 +1697,7 @@
         "aliases": [],
         "apiName": "RemediationMandate",
         "datasources": [],
-        "description": "A governance mandate issued to remediate identified issues in repository artifacts, enforcing corrective action timelines.",
+        "description": "A formal mandate issued to remediate identified issues in the repository.",
         "displayName": "Remediation Mandate",
         "icon": {
           "color": "#2D72D2",
@@ -1458,24 +1707,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.RemediationMandate.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RemediationMandate.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deadline": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "Deadline",
-            "rid": "ri.RemediationMandate.deadline",
+            "displayName": "CreatedAt",
+            "rid": "ri.RemediationMandate.createdAt",
             "status": {
               "type": "active"
             },
@@ -1542,12 +1791,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "issuedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAt",
+            "rid": "ri.RemediationMandate.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "mandateScope": {
             "dataType": {
               "type": "string"
             },
             "displayName": "MandateScope",
             "rid": "ri.RemediationMandate.mandateScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RemediationMandate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RemediationMandate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1600,7 +1885,7 @@
     "RepositoryContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1609,11 +1894,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedPatches",
+          "apiName": "reviewingRecord",
+          "cardinality": "ONE",
+          "displayName": "reviewingRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SilenTsukuroiReview.review-validates-contract.RepositoryContract",
+          "objectTypeApiName": "SilenTsukuroiReview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governedMandates",
           "cardinality": "MANY",
-          "displayName": "governedPatches",
-          "linkTypeRid": "ri.RepositoryContract.repository-contract-governs-patch.PatchProposal",
-          "objectTypeApiName": "PatchProposal",
+          "displayName": "governedMandates",
+          "linkTypeRid": "ri.RepositoryContract.contract-governs-mandate.RemediationMandate",
+          "objectTypeApiName": "RemediationMandate",
           "status": "ACTIVE"
         }
       ],
@@ -1621,7 +1915,7 @@
         "aliases": [],
         "apiName": "RepositoryContract",
         "datasources": [],
-        "description": "A contract definition governing the invariants and obligations of the repository, including dependency and identity constraints.",
+        "description": "A contract defining the invariants and rules governing the repository structure and behavior.",
         "displayName": "Repository Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1631,6 +1925,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RepositoryContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "charterGateCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CharterGateCount",
+            "rid": "ri.RepositoryContract.charterGateCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contractVersion": {
             "dataType": {
               "type": "string"
@@ -1661,18 +1979,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.RepositoryContract.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "enforcedInvariants": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EnforcedInvariants",
-            "rid": "ri.RepositoryContract.enforcedInvariants",
             "status": {
               "type": "active"
             },
@@ -1715,12 +2021,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforced": {
+          "isValid": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnforced",
-            "rid": "ri.RepositoryContract.isEnforced",
+            "displayName": "IsValid",
+            "rid": "ri.RepositoryContract.isValid",
             "status": {
               "type": "active"
             },
@@ -1733,6 +2039,42 @@
             },
             "displayName": "LastValidatedAt",
             "rid": "ri.RepositoryContract.lastValidatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manifestInvariants": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ManifestInvariants",
+            "rid": "ri.RepositoryContract.manifestInvariants",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RepositoryContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RepositoryContract.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1773,7 +2115,7 @@
     "SilenTsukuroiReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1782,19 +2124,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "evaluatedPatches",
+          "apiName": "validatedContracts",
           "cardinality": "MANY",
-          "displayName": "evaluatedPatches",
-          "linkTypeRid": "ri.SilenTsukuroiReview.silen-review-evaluates-patch.PatchProposal",
-          "objectTypeApiName": "PatchProposal",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "verifiedAttestations",
-          "cardinality": "MANY",
-          "displayName": "verifiedAttestations",
-          "linkTypeRid": "ri.SilenTsukuroiReview.silen-review-verifies-attestation.ClosureAttestation",
-          "objectTypeApiName": "ClosureAttestation",
+          "displayName": "validatedContracts",
+          "linkTypeRid": "ri.SilenTsukuroiReview.review-validates-contract.RepositoryContract",
+          "objectTypeApiName": "RepositoryContract",
           "status": "ACTIVE"
         }
       ],
@@ -1802,7 +2136,7 @@
         "aliases": [],
         "apiName": "SilenTsukuroiReview",
         "datasources": [],
-        "description": "A review record within the Silen governance framework, evaluating patches, attestations, and mandates for compliance.",
+        "description": "A review record for the silen (silent) review process in the Tsukuroi repository.",
         "displayName": "Silen Tsukuroi Review",
         "icon": {
           "color": "#2D72D2",
@@ -1812,12 +2146,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "complianceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ComplianceScore",
-            "rid": "ri.SilenTsukuroiReview.complianceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenTsukuroiReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.SilenTsukuroiReview.completedAt",
             "status": {
               "type": "active"
             },
@@ -1884,36 +2230,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewVerdict": {
+          "isBlocking": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ReviewVerdict",
-            "rid": "ri.SilenTsukuroiReview.reviewVerdict",
+            "displayName": "IsBlocking",
+            "rid": "ri.SilenTsukuroiReview.isBlocking",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenTsukuroiReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenTsukuroiReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.SilenTsukuroiReview.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerId",
+            "rid": "ri.SilenTsukuroiReview.reviewerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReviewedAt",
-            "rid": "ri.SilenTsukuroiReview.reviewedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewerDid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReviewerDid",
-            "rid": "ri.SilenTsukuroiReview.reviewerDid",
+            "displayName": "StartedAt",
+            "rid": "ri.SilenTsukuroiReview.startedAt",
             "status": {
               "type": "active"
             },
@@ -1954,7 +2336,7 @@
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1963,10 +2345,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "attestations",
+          "apiName": "referencedAttestations",
           "cardinality": "MANY",
-          "displayName": "attestations",
-          "linkTypeRid": "ri.SocialPost.social-post-has-attestation.ClosureAttestation",
+          "displayName": "referencedAttestations",
+          "linkTypeRid": "ri.SocialPost.post-references-attestation.ClosureAttestation",
           "objectTypeApiName": "ClosureAttestation",
           "status": "ACTIVE"
         }
@@ -1975,7 +2357,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A social post entity governed by the Tsukuroi state machine, tracking lifecycle transitions and content metadata.",
+        "description": "A social post entity managed through the Tsukuroi state machine for lifecycle transitions.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1985,12 +2367,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contentHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentHash",
-            "rid": "ri.SocialPost.contentHash",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2003,6 +2385,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SocialPost.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrentState",
+            "rid": "ri.SocialPost.currentState",
             "status": {
               "type": "active"
             },
@@ -2069,12 +2463,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stateMachineState": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StateMachineState",
-            "rid": "ri.SocialPost.stateMachineState",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postContent": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostContent",
+            "rid": "ri.SocialPost.postContent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transitionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TransitionCount",
+            "rid": "ri.SocialPost.transitionCount",
             "status": {
               "type": "active"
             },
@@ -2111,54 +2541,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tsukuroiGovernanceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tsukuroiGovernanceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tsukuroi-governance-to-repository-anchor.PatchProposal",
+          "objectTypeApiName": "PatchProposal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tsukuroiGovernanceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tsukuroiGovernanceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tsukuroi-governance-to-canonical-parent.PatchProposal",
+          "objectTypeApiName": "PatchProposal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTsukuroi",
-    "description": "Ontology for the Tsukuroi social-post state machine, closure attestation pipeline, and remediation governance artifacts within the app-itonami product wave.",
-    "displayName": "Tsukuroi Silen Governance Ontology",
+    "description": "Governed ontology for the Tsukuroi C++ repository lifecycle, covering patch proposals, remediation mandates, closure attestations, silen reviews, repository contracts, and social post state machines.",
+    "displayName": "Tsukuroi Repository Governance",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tsukuroi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

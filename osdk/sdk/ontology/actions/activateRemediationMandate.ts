@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateRemediationMandate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    deadline: {
-      displayName: 'Deadline';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -53,10 +53,28 @@ export namespace activateRemediationMandate {
       nullable: true;
       type: 'boolean';
     };
+    issuedAt: {
+      displayName: 'IssuedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     mandateScope: {
       displayName: 'MandateScope';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     severityLevel: {
@@ -80,12 +98,12 @@ export namespace activateRemediationMandate {
   };
 
   /**
-   * Activate a remediation mandate in response to a failed validation or review, setting the deadline and severity level.
+   * Transitions a remediation mandate from draft to active state, enabling enforcement of required changes.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly deadline: ActionParam.PrimitiveType<'timestamp'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,7 +115,13 @@ export namespace activateRemediationMandate {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly mandateScope: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +133,7 @@ export namespace activateRemediationMandate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activate a remediation mandate in response to a failed validation or review, setting the deadline and severity level.
+     * Transitions a remediation mandate from draft to active state, enabling enforcement of required changes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateRemediationMandate.Params,
@@ -124,20 +148,23 @@ export namespace activateRemediationMandate {
 }
 
 /**
- * Activate a remediation mandate in response to a failed validation or review, setting the deadline and severity level.
+ * Transitions a remediation mandate from draft to active state, enabling enforcement of required changes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} deadline
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
  * @param {ActionParam.PrimitiveType<"string">} mandateScope
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} severityLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace activateRemediationMandate {
 export interface activateRemediationMandate extends ActionDefinition<activateRemediationMandate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateRemediationMandate';
-    description: 'Activate a remediation mandate in response to a failed validation or review, setting the deadline and severity level.';
+    description: 'Transitions a remediation mandate from draft to active state, enabling enforcement of required changes.';
     displayName: 'Activate Remediation Mandate';
     modifiedEntities: {
       RemediationMandate: {

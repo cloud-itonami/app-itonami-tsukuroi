@@ -17,34 +17,44 @@ import type {
 
 export namespace SocialPost {
   export type PropertyKeys =
-    | 'contentHash'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currentState'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'stateMachineState'
+    | 'ontologyVerificationState'
+    | 'postContent'
+    | 'repositoryAnchorId'
+    | 'transitionCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attestations: ClosureAttestation.ObjectSet;
+    readonly referencedAttestations: ClosureAttestation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrentState'
+     */
+    readonly currentState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +88,27 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'StateMachineState'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly stateMachineState: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostContent'
+     */
+    readonly postContent: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransitionCount'
+     */
+    readonly transitionCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +151,7 @@ export interface SocialPost extends $ObjectTypeDefinition {
     strictProps: SocialPost.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPost';
-    description: 'A social post entity governed by the Tsukuroi state machine, tracking lifecycle transitions and content metadata.';
+    description: 'A social post entity managed through the Tsukuroi state machine for lifecycle transitions.';
     displayName: 'Social Post';
     icon: {
       type: 'blueprint';
@@ -132,13 +160,13 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestations: $ObjectMetadata.Link<ClosureAttestation, true>;
+      referencedAttestations: $ObjectMetadata.Link<ClosureAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,15 +175,21 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentHash'
+       *   display name: 'CanonicalTargetId'
        */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrentState'
+       */
+      currentState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +223,27 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StateMachineState'
+       *   display name: 'OntologyVerificationState'
        */
-      stateMachineState: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostContent'
+       */
+      postContent: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransitionCount'
+       */
+      transitionCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
