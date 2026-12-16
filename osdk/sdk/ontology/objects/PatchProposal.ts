@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RemediationMandate } from './RemediationMandate.js';
-import type { SilenTsukuroiReview } from './SilenTsukuroiReview.js';
-import type { RepositoryContract } from './RepositoryContract.js';
+import type { ClosureAttestation } from './ClosureAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,31 +20,34 @@ import type {
 
 export namespace PatchProposal {
   export type PropertyKeys =
-    | 'changeSummary'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposedAt'
-    | 'riskScore'
-    | 'targetFilePath'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'proposalTitle'
+    | 'repositoryAnchorId'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly mandates: RemediationMandate.ObjectSet;
-    readonly repositoryContract: $SingleLinkAccessor<RepositoryContract>;
-    readonly silenReview: $SingleLinkAccessor<SilenTsukuroiReview>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly closingAttestations: ClosureAttestation.ObjectSet;
+    readonly governingMandate: $SingleLinkAccessor<RemediationMandate>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChangeSummary'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly changeSummary: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +81,33 @@ export namespace PatchProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'IsApproved'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetFilePath'
+     *   display name: 'ProposalTitle'
      */
-    readonly targetFilePath: $PropType['string'] | undefined;
+    readonly proposalTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +150,7 @@ export interface PatchProposal extends $ObjectTypeDefinition {
     strictProps: PatchProposal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PatchProposal';
-    description: 'A proposed patch to the repository artifacts, subject to validation and remediation workflows.';
+    description: 'A proposed code patch submitted for validation against repository contracts.';
     displayName: 'Patch Proposal';
     icon: {
       type: 'blueprint';
@@ -143,15 +159,16 @@ export interface PatchProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      mandates: $ObjectMetadata.Link<RemediationMandate, true>;
-      repositoryContract: $ObjectMetadata.Link<RepositoryContract, false>;
-      silenReview: $ObjectMetadata.Link<SilenTsukuroiReview, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      closingAttestations: $ObjectMetadata.Link<ClosureAttestation, true>;
+      governingMandate: $ObjectMetadata.Link<RemediationMandate, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +177,9 @@ export interface PatchProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChangeSummary'
+       *   display name: 'CanonicalTargetId'
        */
-      changeSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +213,33 @@ export interface PatchProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'IsApproved'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'OntologyVerificationState'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetFilePath'
+       *   display name: 'ProposalTitle'
        */
-      targetFilePath: $PropertyDef<'string', 'nullable', 'single'>;
+      proposalTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

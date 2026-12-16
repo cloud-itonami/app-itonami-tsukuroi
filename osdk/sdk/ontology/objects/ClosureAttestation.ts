@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { PatchProposal } from './PatchProposal.js';
 import type { SocialPost } from './SocialPost.js';
-import type { SilenTsukuroiReview } from './SilenTsukuroiReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,20 +19,23 @@ import type {
 export namespace ClosureAttestation {
   export type PropertyKeys =
     | 'attestationDigest'
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedAt'
     | 'isVerified'
-    | 'signedBy'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly silenReview: $SingleLinkAccessor<SilenTsukuroiReview>;
-    readonly socialPost: $SingleLinkAccessor<SocialPost>;
+    readonly attestedPatch: $SingleLinkAccessor<PatchProposal>;
+    readonly referencingPost: $SingleLinkAccessor<SocialPost>;
   }
 
   export interface Props {
@@ -42,6 +45,18 @@ export namespace ClosureAttestation {
      *   display name: 'AttestationDigest'
      */
     readonly attestationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +90,27 @@ export namespace ClosureAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
-     */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsVerified'
      */
     readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignedBy'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly signedBy: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignedAt'
+     */
+    readonly signedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface ClosureAttestation extends $ObjectTypeDefinition {
     strictProps: ClosureAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClosureAttestation';
-    description: 'A formal attestation record confirming that all closure conditions for a given artifact or patch have been satisfied.';
+    description: 'An attestation confirming that a remediation or patch has been fully closed.';
     displayName: 'Closure Attestation';
     icon: {
       type: 'blueprint';
@@ -141,14 +162,14 @@ export interface ClosureAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      silenReview: $ObjectMetadata.Link<SilenTsukuroiReview, false>;
-      socialPost: $ObjectMetadata.Link<SocialPost, false>;
+      attestedPatch: $ObjectMetadata.Link<PatchProposal, false>;
+      referencingPost: $ObjectMetadata.Link<SocialPost, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,6 +181,18 @@ export interface ClosureAttestation extends $ObjectTypeDefinition {
        *   display name: 'AttestationDigest'
        */
       attestationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +226,27 @@ export interface ClosureAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
-       */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsVerified'
        */
       isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignedBy'
+       *   display name: 'OntologyVerificationState'
        */
-      signedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignedAt'
+       */
+      signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

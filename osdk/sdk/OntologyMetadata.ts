@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/tsukuroi-silen-governance-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/tsukuroi-governance-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-tsukuroi-v1';
 /**

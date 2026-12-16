@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    complianceScore: {
-      displayName: 'ComplianceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,23 +53,41 @@ export namespace completeSilenReview {
       nullable: false;
       type: 'string';
     };
-    reviewedAt: {
-      displayName: 'ReviewedAt';
+    isBlocking: {
+      displayName: 'IsBlocking';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewerId: {
+      displayName: 'ReviewerId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    reviewerDid: {
-      displayName: 'ReviewerDid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reviewVerdict: {
-      displayName: 'ReviewVerdict';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,12 @@ export namespace completeSilenReview {
   };
 
   /**
-   * Finalize a Silen review by recording the verdict, compliance score, and reviewer identity.
+   * Marks a silen review as completed and records the final review outcome.
    */
   export interface Params {
-    readonly complianceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +121,17 @@ export namespace completeSilenReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reviewerDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewVerdict: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewerId: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace completeSilenReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalize a Silen review by recording the verdict, compliance score, and reviewer identity.
+     * Marks a silen review as completed and records the final review outcome.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeSilenReview.Params,
@@ -124,28 +156,32 @@ export namespace completeSilenReview {
 }
 
 /**
- * Finalize a Silen review by recording the verdict, compliance score, and reviewer identity.
+ * Marks a silen review as completed and records the final review outcome.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [complianceScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} reviewedAt
- * @param {ActionParam.PrimitiveType<"string">} reviewerDid
- * @param {ActionParam.PrimitiveType<"string">} reviewVerdict
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewerId
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeSilenReview extends ActionDefinition<completeSilenReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeSilenReview';
-    description: 'Finalize a Silen review by recording the verdict, compliance score, and reviewer identity.';
+    description: 'Marks a silen review as completed and records the final review outcome.';
     displayName: 'Complete Silen Review';
     modifiedEntities: {
       SilenTsukuroiReview: {

@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PatchProposal } from './PatchProposal.js';
+import type { SilenTsukuroiReview } from './SilenTsukuroiReview.js';
+import type { RemediationMandate } from './RemediationMandate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,40 @@ import type {
 
 export namespace RepositoryContract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'charterGateCount'
     | 'contractVersion'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcedInvariants'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
+    | 'isValid'
     | 'lastValidatedAt'
+    | 'manifestInvariants'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedPatches: PatchProposal.ObjectSet;
+    readonly governedMandates: RemediationMandate.ObjectSet;
+    readonly reviewingRecord: $SingleLinkAccessor<SilenTsukuroiReview>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharterGateCount'
+     */
+    readonly charterGateCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +73,6 @@ export namespace RepositoryContract {
     /**
      *   property status: active
      *
-     *   display name: 'EnforcedInvariants'
-     */
-    readonly enforcedInvariants: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -79,15 +91,33 @@ export namespace RepositoryContract {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'IsValid'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly isValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'LastValidatedAt'
      */
     readonly lastValidatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ManifestInvariants'
+     */
+    readonly manifestInvariants: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
     strictProps: RepositoryContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RepositoryContract';
-    description: 'A contract definition governing the invariants and obligations of the repository, including dependency and identity constraints.';
+    description: 'A contract defining the invariants and rules governing the repository structure and behavior.';
     displayName: 'Repository Contract';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,31 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedPatches: $ObjectMetadata.Link<PatchProposal, true>;
+      governedMandates: $ObjectMetadata.Link<RemediationMandate, true>;
+      reviewingRecord: $ObjectMetadata.Link<SilenTsukuroiReview, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharterGateCount'
+       */
+      charterGateCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +215,6 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnforcedInvariants'
-       */
-      enforcedInvariants: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -196,15 +233,33 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'IsValid'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'LastValidatedAt'
        */
       lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ManifestInvariants'
+       */
+      manifestInvariants: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

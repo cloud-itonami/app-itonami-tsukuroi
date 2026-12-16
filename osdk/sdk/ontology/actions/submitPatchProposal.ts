@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitPatchProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    changeSummary: {
-      displayName: 'ChangeSummary';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,23 +47,35 @@ export namespace submitPatchProposal {
       nullable: false;
       type: 'string';
     };
-    proposedAt: {
-      displayName: 'ProposedAt';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    riskScore: {
-      displayName: 'RiskScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    targetFilePath: {
-      displayName: 'TargetFilePath';
+    proposalTitle: {
+      displayName: 'ProposalTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    submittedAt: {
+      displayName: 'SubmittedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +92,10 @@ export namespace submitPatchProposal {
   };
 
   /**
-   * Submit a new patch proposal targeting a repository file, computing the initial risk score and routing to validation.
+   * Creates a new patch proposal record and initiates validation against the repository contract.
    */
   export interface Params {
-    readonly changeSummary: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +107,15 @@ export namespace submitPatchProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly riskScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetFilePath: ActionParam.PrimitiveType<'string'>;
+    readonly proposalTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace submitPatchProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a new patch proposal targeting a repository file, computing the initial risk score and routing to validation.
+     * Creates a new patch proposal record and initiates validation against the repository contract.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitPatchProposal.Params,
@@ -124,28 +140,30 @@ export namespace submitPatchProposal {
 }
 
 /**
- * Submit a new patch proposal targeting a repository file, computing the initial risk score and routing to validation.
+ * Creates a new patch proposal record and initiates validation against the repository contract.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} changeSummary
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} proposedAt
- * @param {ActionParam.PrimitiveType<"double">} [riskScore]
- * @param {ActionParam.PrimitiveType<"string">} targetFilePath
+ * @param {ActionParam.PrimitiveType<"boolean">} isApproved
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} proposalTitle
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitPatchProposal extends ActionDefinition<submitPatchProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitPatchProposal';
-    description: 'Submit a new patch proposal targeting a repository file, computing the initial risk score and routing to validation.';
+    description: 'Creates a new patch proposal record and initiates validation against the repository contract.';
     displayName: 'Submit Patch Proposal';
     modifiedEntities: {
       PatchProposal: {
